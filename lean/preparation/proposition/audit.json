@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a=b, the interval is the singleton {a}.",
+      "clause": "shortest-path-interval",
+      "conclusion": "The predicate describes the full interval.",
+      "definitions": "The additive distance equality is equivalent to membership on a shortest path.",
+      "dependencies": "Mathlib SimpleGraph.dist and shortest walks.",
+      "hypotheses": "Ambient connectedness is explicit, and subgraph connectedness is established in the conclusion.",
+      "nonvacuity": "Each endpoint belongs to its own interval.",
+      "quantifiers": "For endpoints a,b and candidate z in the same connected simple graph.",
+      "scope_and_credit": "§2, p. 2, distance and interval definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two vertices coincide, the repeated vertex is the unique median in a connected graph.",
+      "clause": "unique-median",
+      "conclusion": "The candidates are precisely the common interval vertices.",
+      "definitions": "The conjunction tests all three interval memberships.",
+      "dependencies": "hellmuthBetween and conjunction.",
+      "hypotheses": "Distances are those of the graph supplied to the predicate.",
+      "nonvacuity": "Distinct triples can have zero, one, or several candidates.",
+      "quantifiers": "For any triple a,x,y and candidate z.",
+      "scope_and_credit": "Hellmuth and Thekkumpadan Puthiyaveedu, arXiv:2304.06453v1, §2, p. 2, define the median of three vertices by the intersection of the three pairwise shortest-path intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a connected graph with one or two vertices the distinct-triple condition is vacuous and the all-pairs condition also holds.",
+      "clause": "medico-threshold",
+      "conclusion": "The predicate is usable both for the ambient graph and the actual subgraph.",
+      "definitions": "Definition 3.1 requires distinct triples. Section 1 gives |W| ≥ k for the set W of medicos. Proper k-median is the exact-count version.",
+      "dependencies": "hellmuthMedian and ExistsUnique.",
+      "hypotheses": "One ambient medico suffices because k ≥ 1, and the statement includes k=1.",
+      "nonvacuity": "For a nonempty connected graph at least one vertex is available, but a general vertex need not be medico.",
+      "quantifiers": "All pairs x,y distinct from each other and from a; existence and uniqueness of z.",
+      "scope_and_credit": "§1 p. 1, Definition 3.1 p. 3, Observation 3.2 p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit connectedness condition also handles the distinct-triple vacuity of small disconnected graphs.",
+      "clause": "ambient-connectedness",
+      "conclusion": "The conclusion applies in particular to every finite connected k-median graph.",
+      "definitions": "SimpleGraph represents undirected loopless graphs. G.Connected ensures graph distances have their shortest-path meaning.",
+      "dependencies": "Mathlib graph connectivity and distance.",
+      "hypotheses": "The source uses finite graphs and connected k-median graphs. The Lean type allows arbitrary carriers.",
+      "nonvacuity": "A singleton graph or a nonempty path is an admissible example.",
+      "quantifiers": "Every ambient simple graph and every ambient medico.",
+      "scope_and_credit": "§2 p. 2, Observation 3.2 p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subgraph satisfies the universal condition vacuously; a singleton subgraph also satisfies it.",
+      "clause": "convexity",
+      "conclusion": "Every ambient shortest path between H vertices is contained in H.",
+      "definitions": "A walk attaining shortest distance cannot repeat a vertex, since deletion of the repeated segment would shorten it. Subgraph inclusion retains both vertices and edges.",
+      "dependencies": "Mathlib Walk.length, Walk.toSubgraph, subgraph order and dist.",
+      "hypotheses": "H is an actual subgraph of G, with no restriction to a chosen path or to its vertex set alone.",
+      "nonvacuity": "H=G as a spanning subgraph and a singleton subgraph supply examples.",
+      "quantifiers": "All endpoints in H and every ambient shortest walk for those endpoints.",
+      "scope_and_credit": "§2 p. 2, convex and isometric subgraphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal empty-inclusive question has the singleton ambient graph and its empty subgraph as a counterexample. A single-vertex H has a medico. An ambient medico need not belong to H.",
+      "clause": "nonempty-inheritance",
+      "conclusion": "H is connected and has at least one medico, which is exactly 1-median with the source connectedness convention.",
+      "definitions": "H.coe uses the actual edges of H, so medico is measured in its own graph metric.",
+      "dependencies": "H.verts.Nonempty, H.coe.Connected, hellmuthMedico, and the convexity predicate.",
+      "hypotheses": "Nonemptiness is explicitly stated in both translations and titles because the original proof chooses a closest vertex.",
+      "nonvacuity": "A nonempty convex subgraph may omit the ambient medico. No modularity or other graph restriction is imposed.",
+      "quantifiers": "Every convex nonempty subgraph, with existence of a vertex in its subtype.",
+      "scope_and_credit": "§5.1 Problem 3 p. 12, Proposition 5.19 pp. 14–15, §6 p. 15. The modular special case belongs to the original authors. The general nonempty result is fixed TrureTuring convex_subgraph_has_medico.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08bccfcc26ed0bd13b71b2bf998a58813b1fb1b78a9f5652a0d079291fe8ee00",
+  "repository": "lean4human/L4H-20261209-014215-13DC-HellmuthPuthiyaveeduProblem3ConvexSubgraphMedico",
+  "reviewer_operation": "site-review-o7ECfKGzrgaR3GJxPeLL-NGin2_X6vBO5ndrEgylVEQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text and target encode the explicitly nonempty version of Problem 3. The original wording leaves the empty subgraph implicit and the modular-case proof chooses a closest subgraph vertex. The published bilingual text explains the empty counterexample and the stronger arbitrary-carrier Lean formulation. The at-least-k convention follows from the introduction and Observation 3.2, so one ambient medico suffices for every positive k. Convexity includes all ambient shortest paths with edges, and the conclusion measures the median using H.coe. Credit correctly identifies the original authors, date, problem locator, modular partial result and the fixed TrureTuring declaration. The other numbered questions in the paper and subsequent preprint concern distinct conclusions.",
+  "source_digest": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2",
+  "target_id": "proposition"
+}
