@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014215-13DC-HellmuthPuthiyaveeduProblem3ConvexSubgraphMedico",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every nonempty geodesically convex subgraph $H$ of a $k$-median graph $G$, with $k\\ge 1$, a $1$-median graph? In other words, must $H$ contain a medico vertex for distances measured using the edges of $H$?\n\nProblem 3 asks “Is every convex subgraph of a k-median graph G a 1-median graph?” Under the shortest-path definition taken literally, the empty subgraph is vacuously convex and has no medico vertex. The statement above makes the nonemptiness used in the proof of Proposition 5.19 explicit.",
+          "title": "Hellmuth–Thekkumpadan Puthiyaveedu Problem 3 on nonempty convex subgraphs of k-median graphs",
+          "value": "The question asks whether the unique-median property at a single vertex guarantees a medico in every nonempty convex subgraph, including subgraphs that omit the ambient medico. The original paper establishes this inheritance for modular graphs."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 1$。$k$-中位图 $G$ 的每个非空测地凸子图 $H$ 都是 $1$-中位图吗？也就是说，按 $H$ 自身的边计算距离，$H$ 是否必有一个中位相容顶点（medico）？\n\n问题 3 原句是 “Is every convex subgraph of a k-median graph G a 1-median graph?” 若逐字采用最短路径定义，空子图真空满足凸性，却没有中位相容顶点。上面的题面明确写出了命题 5.19 的证明所用的非空条件。",
+          "title": "Hellmuth–Thekkumpadan Puthiyaveedu 问题 3：k-中位图的非空凸子图",
+          "value": "本题询问原图中一个顶点的唯一中位点性质能否保证每个非空凸子图都有中位相容顶点，尤其是原图的这个顶点不在子图中时。原论文证明了模图的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marc Hellmuth",
+          "Sandhya Thekkumpadan Puthiyaveedu"
+        ],
+        "locator": "arXiv:2304.06453v1, §5.1, Problem 3, p. 12. See §2, p. 2, Definition 3.1, p. 3, and Observation 3.2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu prove the modular case in Proposition 5.19 (pp. 14–15). TrureTuring proves the nonempty case for arbitrary connected simple graphs with a medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 in convex_subgraph_has_medico (Blueprint Theorem 1.5).",
+        "revision": "c30fe1b58bd3b73481c69b657ace506b84522f1b",
+        "sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2"
+      },
+      "state": "preparing",
+      "target_digest": "ac98937da803e1a6b137126a4580287a05689b4baaa01735039fd7fefb715ff0"
+    }
+  }
 }
