@@ -24,6 +24,30 @@
           "value": "本题询问原图中一个顶点的唯一中位点性质能否保证每个非空凸子图都有中位相容顶点，尤其是原图的这个顶点不在子图中时。原论文证明了模图的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The published restriction to a nonempty H explains the empty-subgraph issue: the empty subgraph of a one-vertex graph is vacuously convex with no medico. Proposition 5.19 presupposes nonemptiness when choosing a closest vertex. Repeated triples are automatic for connected graphs, and the target includes one- and two-vertex nonempty cases.",
+        "correspondence": {
+          "conclusion": "The actual subgraph is connected and has a vertex with the unique-median property relative to distances inside the subgraph.",
+          "correspondence": "The four Lean definitions give the interval, intersection, unique median and full geodesic subgraph containment. The target quantifies over each eligible ambient graph, chosen medico and nonempty convex subgraph. The frozen target and the original publication input have identical bytes.",
+          "definitions": "Section 2 defines convexity and shortest-path intervals including all shortest paths, and Definition 3.1 defines medico using distinct triples. Section 1 supplies the at-least-k threshold and Observation 3.2 gives connectedness.",
+          "hypotheses": "A connected simple undirected k-median graph with k≥1, and a nonempty convex subgraph. One ambient medico covers all k≥1. The Lean carrier need not be finite.",
+          "reviewer": "site-review-o7ECfKGzrgaR3GJxPeLL-NGin2_X6vBO5ndrEgylVEQ",
+          "scope": "Covers the intended nonempty formulation of Problem 3, explicitly identified as such in both titles. The paper gives the modular case only. Problems 1 and 2 and the 2026 follow-up Problems 5.1 and 5.2 have separate targets.",
+          "source_statement": "arXiv:2304.06453v1, §5.1, Problem 3, printed and PDF p. 12. Restated in §6 p. 15."
+        },
+        "dependencies": "arXiv:2304.06453v1 §2, Definition 3.1 and Observation 3.2. Target imports Mathlib graph metric and subgraph connectivity. The independent formal proof references fixed upstream declaration convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2.",
+        "domains": "Undirected simple graphs on arbitrary Lean vertex types, subgraphs with their own edges, natural shortest-path distances, and vertex subtypes. Covers the finite connected graphs considered in the paper.",
+        "evidence": {
+          "audit_sha256": "edc43109aad6ecca5730ab481d934300601d4696aca98cc37d56f6bde6267f51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08bccfcc26ed0bd13b71b2bf998a58813b1fb1b78a9f5652a0d079291fe8ee00"
+        },
+        "nonvacuity": "A singleton ambient graph with its nonempty subgraph satisfies all assumptions. More generally a path has medico vertices, and a proper convex subpath may omit the chosen ambient vertex. The target requires an internal medico even in that situation.",
+        "preparer": "site-publication-c30fe1b58bd3b73481c69b657ace506b84522f1b",
+        "reviewer": "site-review-o7ECfKGzrgaR3GJxPeLL-NGin2_X6vBO5ndrEgylVEQ",
+        "source_sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2",
+        "target_digest": "ac98937da803e1a6b137126a4580287a05689b4baaa01735039fd7fefb715ff0"
+      },
       "source": {
         "authors": [
           "Marc Hellmuth",
@@ -35,7 +59,7 @@
         "revision": "c30fe1b58bd3b73481c69b657ace506b84522f1b",
         "sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac98937da803e1a6b137126a4580287a05689b4baaa01735039fd7fefb715ff0"
     }
   }
