@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $I_G(x,y)$ be the set of vertices lying on a shortest path between vertices $x,y$.",
+      "id": "shortest-path-interval",
+      "lean_fragment": "G.dist a z + G.dist z b = G.dist a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I_G(a,x)\\cap I_G(a,y)\\cap I_G(x,y)$ is a singleton",
+      "id": "unique-median",
+      "lean_fragment": "hellmuthBetween G a z x ∧ hellmuthBetween G a z y ∧ hellmuthBetween G x z y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex $a$ is medico if $I_G(a,x)\\cap I_G(a,y)\\cap I_G(x,y)$ is a singleton whenever $a,x,y$ are pairwise distinct.",
+      "id": "medico-threshold",
+      "lean_fragment": "∀ ⦃x y : V⦄, a ≠ x → a ≠ y → x ≠ y → ∃! z : V, hellmuthMedian G a x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a connected simple undirected graph $G$",
+      "id": "ambient-connectedness",
+      "lean_fragment": "∀ {V : Type*} {G : SimpleGraph V}, G.Connected → ∀ {a : V}, hellmuthMedico G a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subgraph is geodesically convex if it contains every shortest ambient path between any two of its vertices, including all edges of each path.",
+      "id": "convexity",
+      "lean_fragment": "∀ ⦃x y : V⦄, x ∈ H.verts → y ∈ H.verts →\n    ∀ p : G.Walk x y, p.length = G.dist x y → p.toSubgraph ≤ H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every nonempty geodesically convex subgraph $H$ of a $k$-median graph $G$, with $k\\ge 1$, a $1$-median graph?",
+      "id": "nonempty-inheritance",
+      "lean_fragment": "∀ {H : G.Subgraph}, hellmuthGeodesicallyConvex H → H.verts.Nonempty →\n      H.coe.Connected ∧ ∃ v : H.verts, hellmuthMedico H.coe v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c30fe1b58bd3b73481c69b657ace506b84522f1b",
+  "reading": {
+    "en": {
+      "contribution": "Problem 3 asks whether every convex subgraph of a k-median graph is 1-median. The frozen proposition makes nonemptiness explicit, as needed in Proposition 5.19, and treats all positive k by using one ambient medico. It allows arbitrary vertex carriers and concludes connectedness and existence of a medico in the subgraph metric.",
+      "credit": "Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu posed Problem 3 in arXiv:2304.06453v1, 13 April 2023, §5.1, p. 12, and proved the modular case in Proposition 5.19, pp. 14–15. The general nonempty case is formalized by TrureTuring at commit 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2, declaration convex_subgraph_has_medico.",
+      "motivation": "Convex subgraphs are isometric and contain entire shortest-path intervals. The question asks whether the unique-median property at one vertex survives passage to any nonempty convex subgraph, even if that ambient vertex is omitted.",
+      "statement": "Is every nonempty geodesically convex subgraph $H$ of a $k$-median graph $G$, with $k\\ge 1$, a $1$-median graph? In other words, must $H$ contain a medico vertex for distances measured using the edges of $H$?\n\nProblem 3 asks “Is every convex subgraph of a k-median graph G a 1-median graph?” Under the shortest-path definition taken literally, the empty subgraph is vacuously convex and has no medico vertex. The statement above makes the nonemptiness used in the proof of Proposition 5.19 explicit.",
+      "title": "Hellmuth–Thekkumpadan Puthiyaveedu Problem 3 on nonempty convex subgraphs of k-median graphs"
+    },
+    "zh": {
+      "contribution": "问题 3 询问 k-中位图的每个凸子图是否为 1-中位图。冻结命题明确给出命题 5.19 的证明所需的非空条件，只须采用原图的一个中位相容顶点即可涵盖所有正整数 k。Lean 允许任意顶点类型，结论给出子图连通性以及按子图自身距离计算的中位相容顶点。",
+      "credit": "Marc Hellmuth 与 Sandhya Thekkumpadan Puthiyaveedu 在 2023 年 4 月 13 日发表的 arXiv:2304.06453v1 第 5.1 节第 12 页提出问题 3，并在第 14–15 页的命题 5.19 证明模图情形。一般非空情形由 TrureTuring 在固定提交 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 的声明 convex_subgraph_has_medico 中形式化。",
+      "motivation": "凸子图是等距子图，包含其顶点之间的全部最短路径区间。本题考察原图某个顶点的唯一中位点性质能否传递到任意非空凸子图，包括原图的该顶点不在子图中的情况。",
+      "statement": "设 $k\\ge 1$。$k$-中位图 $G$ 的每个非空测地凸子图 $H$ 都是 $1$-中位图吗？也就是说，按 $H$ 自身的边计算距离，$H$ 是否必有一个中位相容顶点（medico）？\n\n问题 3 原句是 “Is every convex subgraph of a k-median graph G a 1-median graph?” 若逐字采用最短路径定义，空子图真空满足凸性，却没有中位相容顶点。上面的题面明确写出了命题 5.19 的证明所用的非空条件。",
+      "title": "Hellmuth–Thekkumpadan Puthiyaveedu 问题 3：k-中位图的非空凸子图"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014215-13DC-HellmuthPuthiyaveeduProblem3ConvexSubgraphMedico",
+  "review_scope": {
+    "boundary_cases": "The published restriction to a nonempty H explains the empty-subgraph issue: the empty subgraph of a one-vertex graph is vacuously convex with no medico. Proposition 5.19 presupposes nonemptiness when choosing a closest vertex. Repeated triples are automatic for connected graphs, and the target includes one- and two-vertex nonempty cases.",
+    "correspondence": {
+      "conclusion": "The actual subgraph is connected and has a vertex with the unique-median property relative to distances inside the subgraph.",
+      "correspondence": "The four Lean definitions give the interval, intersection, unique median and full geodesic subgraph containment. The target quantifies over each eligible ambient graph, chosen medico and nonempty convex subgraph. The frozen target and the original publication input have identical bytes.",
+      "definitions": "Section 2 defines convexity and shortest-path intervals including all shortest paths, and Definition 3.1 defines medico using distinct triples. Section 1 supplies the at-least-k threshold and Observation 3.2 gives connectedness.",
+      "hypotheses": "A connected simple undirected k-median graph with k≥1, and a nonempty convex subgraph. One ambient medico covers all k≥1. The Lean carrier need not be finite.",
+      "reviewer": "site-review-o7ECfKGzrgaR3GJxPeLL-NGin2_X6vBO5ndrEgylVEQ",
+      "scope": "Covers the intended nonempty formulation of Problem 3, explicitly identified as such in both titles. The paper gives the modular case only. Problems 1 and 2 and the 2026 follow-up Problems 5.1 and 5.2 have separate targets.",
+      "source_statement": "arXiv:2304.06453v1, §5.1, Problem 3, printed and PDF p. 12. Restated in §6 p. 15."
+    },
+    "dependencies": "arXiv:2304.06453v1 §2, Definition 3.1 and Observation 3.2. Target imports Mathlib graph metric and subgraph connectivity. The independent formal proof references fixed upstream declaration convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2.",
+    "domains": "Undirected simple graphs on arbitrary Lean vertex types, subgraphs with their own edges, natural shortest-path distances, and vertex subtypes. Covers the finite connected graphs considered in the paper.",
+    "nonvacuity": "A singleton ambient graph with its nonempty subgraph satisfies all assumptions. More generally a path has medico vertices, and a proper convex subpath may omit the chosen ambient vertex. The target requires an internal medico even in that situation.",
+    "preparer": "site-publication-c30fe1b58bd3b73481c69b657ace506b84522f1b",
+    "reviewer": "site-review-o7ECfKGzrgaR3GJxPeLL-NGin2_X6vBO5ndrEgylVEQ",
+    "source_sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2",
+    "target_digest": "ac98937da803e1a6b137126a4580287a05689b4baaa01735039fd7fefb715ff0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marc Hellmuth",
+      "Sandhya Thekkumpadan Puthiyaveedu"
+    ],
+    "locator": "arXiv:2304.06453v1, §5.1, Problem 3, p. 12. See §2, p. 2, Definition 3.1, p. 3, and Observation 3.2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu prove the modular case in Proposition 5.19 (pp. 14–15). TrureTuring proves the nonempty case for arbitrary connected simple graphs with a medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 in convex_subgraph_has_medico (Blueprint Theorem 1.5).",
+    "revision": "c30fe1b58bd3b73481c69b657ace506b84522f1b",
+    "sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2"
+  },
+  "source_digest": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2",
+  "sources": {
+    "README.md": {
+      "sha256": "380f2db46bd69ad66b4645aff385f40e1a546c2770f94d450ff4fd65d8c4fbf2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\n/-- In a connected graph, this equality describes membership in a shortest-path interval. -/\ndef hellmuthBetween {V : Type*} (G : SimpleGraph V) (a z b : V) : Prop :=\n  G.dist a z + G.dist z b = G.dist a b\n\n/-- A median lies in all three pairwise shortest-path intervals. -/\ndef hellmuthMedian {V : Type*} (G : SimpleGraph V) (a x y z : V) : Prop :=\n  hellmuthBetween G a z x ∧ hellmuthBetween G a z y ∧ hellmuthBetween G x z y\n\n/-- A medico vertex has a unique median with every pair of other distinct vertices. -/\ndef hellmuthMedico {V : Type*} (G : SimpleGraph V) (a : V) : Prop :=\n  ∀ ⦃x y : V⦄, a ≠ x → a ≠ y → x ≠ y → ∃! z : V, hellmuthMedian G a x y z\n\n/-- A geodesically convex subgraph contains the vertices and edges of every ambient geodesic. -/\ndef hellmuthGeodesicallyConvex {V : Type*} {G : SimpleGraph V} (H : G.Subgraph) : Prop :=\n  ∀ ⦃x y : V⦄, x ∈ H.verts → y ∈ H.verts →\n    ∀ p : G.Walk x y, p.length = G.dist x y → p.toSubgraph ≤ H\n\n/-- Hellmuth and Thekkumpadan Puthiyaveedu, Problem 3, for nonempty convex subgraphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type*} {G : SimpleGraph V}, G.Connected → ∀ {a : V}, hellmuthMedico G a →\n    ∀ {H : G.Subgraph}, hellmuthGeodesicallyConvex H → H.verts.Nonempty →\n      H.coe.Connected ∧ ∃ v : H.verts, hellmuthMedico H.coe v\n",
+    "state": "preparing",
+    "target_digest": "ac98937da803e1a6b137126a4580287a05689b4baaa01735039fd7fefb715ff0"
+  },
+  "target_id": "proposition"
+}
